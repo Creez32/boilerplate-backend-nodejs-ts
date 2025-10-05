@@ -1,0 +1,80 @@
+{
+  "compilerOptions": {
+    /* === Salida y entradas === */
+    "target": "ES2022", // Mejor que ES6 → soporta async/await moderno
+    "module": "commonjs", // Podrías usar "NodeNext" si migrás a ESM
+    "rootDir": "./src", // Código fuente
+    "outDir": "./dist", // Archivos compilados
+    /* === Seguridad de TypeScript === */
+    "strict": true, // Todas las comprobaciones estrictas
+    "noImplicitAny": true, // Evita el "any" implícito
+    "strictNullChecks": true, // Manejo seguro de null/undefined
+    "forceConsistentCasingInFileNames": true,
+    /* === Decoradores y metadata (sequelize-typescript) === */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false, // Necesario en modelos ORM
+    /* === Módulos e imports === */
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true, // Importar JSONs directamente
+    "allowSyntheticDefaultImports": true, // Para librerías sin export default
+    /* === Performance y DX === */
+    "skipLibCheck": true, // Evita problemas con tipados de libs externas
+    "sourceMap": true, // Útil para depuración con debugger
+    /* === Alias internos === */
+    "baseUrl": "./src",
+    "paths": {
+      "@controllers/*": [
+        "controllers/*"
+      ],
+      "@routes/*": [
+        "routes/*"
+      ],
+      "@models/*": [
+        "database/models/*"
+      ],
+      "@config/*": [
+        "database/config/*"
+      ],
+      "@middlewares/*": [
+        "middlewares/*"
+      ],
+      "@utils/*": [
+        "utils/*"
+      ],
+      "@types/*": [
+        "types/*"
+      ],
+      "@data/*": [
+        "data/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test/**/*.spec.ts",
+    "test/**/*.test.ts"
+  ]
+}
+/* 
+
+target: ES2022 → soporte para sintaxis moderna y async/await optimizado.
+
+experimentalDecorators + emitDecoratorMetadata → necesarios para sequelize-typescript.
+
+strictPropertyInitialization: false → evita inicializar todas las props en modelos ORM.
+
+resolveJsonModule: true → te deja importar JSON en data/.
+
+Alias (@controllers, @models, etc.) → organización más clara sin rutas relativas largas.
+
+sourceMap: true → podés debuggear TypeScript en VSCode directamente sobre el código fuente.
+
+Exclusión de test → limpio para Jest/Vitest.
+
+*/
